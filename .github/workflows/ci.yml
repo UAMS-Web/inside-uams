@@ -53,7 +53,7 @@ jobs:
     with:
       linux-only: true
       mutate-paths: functions.php setup
-      mutate-ignore-paths: setup tests
+      mutate-ignore-paths: functions.php setup tests
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
 

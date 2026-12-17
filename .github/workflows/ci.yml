@@ -1,7 +1,7 @@
 name: CI
 
-# Calls the shared job chain in UAMS-Web/uams-ci-workflows and adds the one job a ruleset
-# requires, `CI`. The chain (Composer validate, synced files, no-emoji, aggregate-needs, Pint,
+# Calls the shared job chain in UAMS-Web/uams-ci-workflows and adds the `spell` job and the one
+# job a ruleset requires, `CI`. The chain (Composer validate, synced files, no-emoji, aggregate-needs, Pint,
 # Rector, PHPStan, Pest) lives there; its source is the code-quality skill's ci-reusable.yml.
 # Template: .claude/skills/code-quality/templates/ci.yml in UAMS-Web/uams-claude-skills.
 #
@@ -9,7 +9,7 @@ name: CI
 # moves. Keep `CI` named `CI`, keep `needs:` naming the call, and list any job added beside the
 # call in the `needs:` of `CI`.
 #
-# Remote CI is switched by the repository variable `RUN_REMOTE_CI`: the `checks` call and `CI` carry
+# Remote CI is switched by the repository variable `RUN_REMOTE_CI`: the `checks` call, `spell` and `CI` carry
 # `if: vars.RUN_REMOTE_CI != 'false'`, so a repository where it is `false` runs no job and bills no
 # minutes, and one where it is unset runs the chain (free on a public repository). A skipped
 # `CI` counts as success to a ruleset, so a skipped run proves nothing.
@@ -57,11 +57,28 @@ jobs:
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
 
-  # The one check a ruleset requires from this workflow. Keep `needs:` naming the call;
+  # The spell check, as the synced spell-check skill ships it: `npm run spell` runs cspell with
+  # `cspell.json` and `project-words.txt`, and fails when it checks fewer files than
+  # `MINIMUM_FILES` in `scripts/spell.mjs`. It needs no PHP, so it runs beside the chain.
+  spell:
+    name: Spell check
+    if: vars.RUN_REMOTE_CI != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run spell
+
+  # The one check a ruleset requires from this workflow. Keep `needs:` naming the call and `spell`;
   # scripts/check-templates.mjs in UAMS-Web/uams-claude-skills checks it.
   ci:
     name: CI
-    needs: [checks]
+    needs: [checks, spell]
     if: ${{ always() && vars.RUN_REMOTE_CI != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

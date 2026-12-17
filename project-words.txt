@@ -10,6 +10,9 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# This theme's own names, which cannot be reworded: `quicklink`, `quicklinks` and `thinstrip` are its class, hook
+# and CSS names, `nopriv` is part of WordPress' `wp_ajax_nopriv_` hook, `shivammathur` is the owner of the
+# `setup-php` action, and `uamswp` is the prefix of sibling repository names.
 absint
 ABSPATH
 acfcdt
@@ -357,6 +360,7 @@ nonbinary
 nondeterministically
 noopener
 noout
+nopriv
 nosystem
 notequals
 notfrom
@@ -450,6 +454,8 @@ putenv
 PYTHONIOENCODING
 quasis
 Queueable
+quicklink
+quicklinks
 rawfile
 rcwdupload
 reactivations
@@ -504,6 +510,7 @@ settingsscreen
 sfwd
 shapetype
 Shivam
+shivammathur
 shopt
 shortpixel
 showinfo
@@ -567,6 +574,7 @@ TESTDATA
 testkit
 Texstyle
 textureize
+thinstrip
 throughs
 thumburl
 tidio
@@ -588,6 +596,7 @@ uamshealth
 uamshealthmu
 uamsnow
 uamspeople
+uamswp
 uamswppusher
 uasys
 ueberdosis

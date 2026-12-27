@@ -16,7 +16,8 @@ name: CI
 #
 # Mutation testing is on: the chain's `mutate` job runs `composer mutate` over the first-party PHP named
 # in `mutate-paths`. The chain's `download-archive` job runs the synced download-archive-check script, which sits under `.claude/skills/`
-# and not at the chain's default `scripts/` path.
+# and not at the chain's default `scripts/` path. The `guard` job fails on a tracked file named like a secret or a
+# data export.
 #
 # The chain's `floor-lint` job parses every shipped PHP file with the supported floor, PHP 8.2, so syntax newer
 # than the floor fails `CI` even though development and tests run on PHP 8.4. Its command is written out below
@@ -71,6 +72,7 @@ jobs:
         echo "Parsed $count files on the floor PHP"
       mutate-paths: functions.php setup
       mutate-ignore-paths: functions.php setup tests
+      guard: true
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
 

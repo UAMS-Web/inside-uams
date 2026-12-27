@@ -16,7 +16,13 @@ name: CI
 #
 # Mutation testing is on: the chain's `mutate` job runs `composer mutate` over the first-party PHP named
 # in `mutate-paths`. The chain's `download-archive` job runs the synced download-archive-check script, which sits under `.claude/skills/`
-# and not at the chain's default `scripts/` path.
+# and not at the chain's default `scripts/` path. The `guard` job fails on a tracked file named like a secret or a
+# data export.
+#
+# The chain's `floor-lint` job parses every shipped PHP file with the supported floor, PHP 8.2, so syntax newer
+# than the floor fails `CI` even though development and tests run on PHP 8.4. Its command is written out below
+# because this repository has no `scripts/lint-floor.php`. It leaves out `vendor/` and `tests/`: the tests run
+# only on the development PHP and may use its syntax.
 
 on:
   pull_request:
@@ -54,8 +60,21 @@ jobs:
       # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
       # (UAMS-Web/uams-claude-skills#1387).
       linux-only: false
+      floor-lint: true
+      floor-lint-php: '8.2'
+      floor-lint-command: |
+        php -v
+        count=0
+        while IFS= read -r -d '' file; do
+          count=$((count + 1))
+          php -l "$file" > /dev/null || { echo "::error file=$file::Not parseable on the floor PHP"; exit 1; }
+        done < <(find . -type f -name '*.php' -not -path './vendor/*' -not -path './tests/*' -not -path './.git/*' -print0)
+        # An empty find would pass having parsed nothing.
+        if [ "$count" -eq 0 ]; then echo "::error::No PHP files found to lint"; exit 1; fi
+        echo "Parsed $count files on the floor PHP"
       mutate-paths: functions.php setup
       mutate-ignore-paths: functions.php setup tests
+      guard: true
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
 

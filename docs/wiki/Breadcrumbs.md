@@ -1,5 +1,3 @@
-Written against v1.1.2.
-
 The theme prints its own breadcrumb trail in place of the parent's. The parent theme (`uams-2016`) defines `get_uams_breadcrumbs()` only when no theme has defined it yet, and a child theme's `functions.php` loads before the parent's, so this theme's version is the one the parent's `breadcrumbs.php` template prints through `uams_breadcrumbs()`.
 
 ## Output

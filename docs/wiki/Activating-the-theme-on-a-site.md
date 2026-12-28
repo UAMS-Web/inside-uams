@@ -1,5 +1,3 @@
-Written against v1.1.2.
-
 At the end of this page a site on the network shows the Puget Sound header and the InsideUAMS breadcrumb trail.
 
 **Note:** this assumes the parent theme `uams-2016` and this theme are both installed, as the [README's Installation section](https://github.com/UAMS-Web/inside-uams#installation) describes.

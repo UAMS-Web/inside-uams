@@ -35,7 +35,8 @@
         "test:refactor:sweep": "rector --dry-run --clear-cache --config=rector-sweep.php",
         "pint": "pint",
         "test:pint": "pint --test",
-        "mutate": "pest tests/Unit/BreadcrumbsTest.php tests/Unit/QuickLinksTest.php --mutate --covered-only --path=functions.php,setup"
+        "mutate": "pest tests/Unit/BreadcrumbsTest.php tests/Unit/QuickLinksTest.php --mutate --covered-only --path=functions.php,setup",
+        "test:mutation-instrument": "php .claude/skills/pcov-setup/scripts/check-mutation-instrument.php --arg=tests/Unit/BreadcrumbsTest.php --arg=tests/Unit/QuickLinksTest.php"
     },
     "scripts-descriptions": {
         "stan": "Run PHPStan over the first-party code.",
@@ -47,6 +48,7 @@
         "test:refactor:sweep": "Preview Rector's sweep profile.",
         "pint": "Format the first-party code with Pint.",
         "test:pint": "Check formatting with Pint; fails when it would change a file.",
-        "mutate": "Run Pest mutation testing over the first-party source (needs a coverage driver; the closing measurement is a Linux run)."
+        "mutate": "Run Pest mutation testing over the first-party source (needs a coverage driver; the closing measurement is a Linux run).",
+        "test:mutation-instrument": "Check that a mutant child launches, naming the test files mutate runs so Patchwork never scans tests/."
     }
 }
